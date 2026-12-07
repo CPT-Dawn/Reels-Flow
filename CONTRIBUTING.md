@@ -6,7 +6,7 @@ Thanks for helping. Reels Flow is small on purpose, so the best contributions ar
 
 - **Bugs and ideas**: open an [issue](https://github.com/CPT-Dawn/Reels-Flow/issues/new), or ask in [Discussions](https://github.com/CPT-Dawn/Reels-Flow/discussions) if you're not sure yet. For bugs, say which browser and Reels Flow version you're on.
 - **Code**: pick an issue labelled [`good first issue`](https://github.com/CPT-Dawn/Reels-Flow/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22), or comment on one you'd like to take, so two people don't build the same thing.
-- **Words**: [`CONTEXT.md`](CONTEXT.md) is the glossary. Code, tests, issues and the Popup all use its terms (Reel, Advance, Hold, Reel Control and so on), and avoid the words it lists under _Avoid_.
+- **Words**: [`GLOSSARY.md`](GLOSSARY.md) is the glossary. Code, tests, issues and the Popup all use its terms (Reel, Advance, Hold, Reel Control and so on), and avoid the words it lists under _Avoid_.
 - **Decisions already made** live in [`docs/adr/`](docs/adr/). Some are firm: Reels Flow collects no data at all ([ADR 0003](docs/adr/0003-zero-telemetry.md)), and it only ever links to pages on its own website ([ADR 0002](docs/adr/0002-link-only-to-stable-pages-on-own-site.md)). A change that goes against an ADR needs a new ADR first.
 
 ## Set up
