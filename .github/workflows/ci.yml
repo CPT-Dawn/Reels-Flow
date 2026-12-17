@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
   pull_request:
+  # The daily bun audit starts this on the fix it opens.
+  workflow_dispatch:
 
 permissions:
   contents: read
