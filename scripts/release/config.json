@@ -1,0 +1,7 @@
+{
+  "name": "Reels Flow",
+  "repo": "CPT-Dawn/Reels-Flow",
+  "chromeId": "mlmllpiifbmfnopepamjhbdedfjajgcl",
+  "firefoxId": "reels-flow@cptdawn.dev",
+  "reviewerNotes": "Reels Flow is built with WXT. To rebuild this package from the sources zip, with Bun 1.5.0 and Node.js 26: bun install --frozen-lockfile && bun run build:firefox. The result is in .output/firefox-mv3. Reels Flow collects no data."
+}
