@@ -61,8 +61,7 @@ Website: https://reelsflow.cptdawn.dev
 
 ## Uploads
 
-- Chrome package: `.output/reels-flow-3.1.1-chrome.zip`
-- Firefox package: `.output/reels-flow-3.1.1-firefox.zip`, plus source bundle `.output/reels-flow-3.1.1-sources.zip` (build: `bun install && bun run build:firefox`)
+`.github/workflows/release.yml` sends each release's packages to both stores, with the source bundle and the note for Firefox's reviewers in `scripts/release/config.json`. It never changes the text on this page, which goes into the stores by hand.
 
 ## Images
 

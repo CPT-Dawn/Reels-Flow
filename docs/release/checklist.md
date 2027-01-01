@@ -1,6 +1,6 @@
 # Release checklist
 
-Run before every release, on real Instagram (logged in, instagram.com/reels/), once in each of Chrome, Edge and Firefox (Edge runs the Chrome package). Note results on the release issue as a table: browser × step, pass/fail, notes.
+Patch and minor versions release themselves once their checks pass (`.github/workflows/release.yml`). Run this before approving a **major** version, whose run waits on GitHub for the owner, on real Instagram (logged in, instagram.com/reels/), once in each of Chrome, Edge and Firefox (Edge runs the Chrome package). Note results on the release issue as a table: browser × step, pass/fail, notes.
 
 ## Build
 
@@ -9,14 +9,14 @@ Run before every release, on real Instagram (logged in, instagram.com/reels/), o
 3. `bun run build:firefox && bun run lint:firefox`: no errors.
 4. Unzip the sources zip in an empty folder, run `bun install && bun run build:firefox`, and check that the output matches `.output/firefox-mv3`.
 5. `bun run build:chrome`, then check `.output/chrome-mv3/manifest.json`: `permissions` is exactly `["storage"]` and `host_permissions` exactly `["https://www.instagram.com/*"]`. No `tabs`, no `activeTab`.
-6. `CHANGELOG.md` has an entry for the release version, dated the release day.
+6. The waiting run's summary shows the notes that go into `CHANGELOG.md`, the GitHub Release and Firefox Add-ons. They read well.
 
 ## Install
 
 Load the built package (`.output/chrome-mv3` in Chrome and Edge, or the Firefox zip through `about:debugging` → Load Temporary Add-on).
 
 7. The toolbar and the extensions page show the new Reels Flow icon (not the Instagram glyph) and the name "Reels Flow".
-8. A fresh install opens the Welcome Page on reelsflow.cptdawn.dev once, and so does an upgrade from the 2.x store version. A later 3.x update opens nothing; the Popup's What's new link shows a dot until opened.
+8. A fresh install opens the Welcome Page on reelsflow.cptdawn.dev once, and so does an upgrade from the 2.x store version. A later 3.x update opens nothing; the Popup's What's new link shows a dot until opened, if the release brought something new or fixed.
 
 ## Reels Feed
 

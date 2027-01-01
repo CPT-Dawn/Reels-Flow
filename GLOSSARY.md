@@ -79,7 +79,7 @@ The card at the top of the Popup when the current tab isn't the Reels Feed, with
 _Avoid_: Banner, empty state
 
 **What's new**:
-The Popup link to news about recent versions. After an update it carries a dot until the viewer opens it; updates never open a tab on their own.
+The Popup link to news about recent versions. After an update that brought something new or fixed it carries a dot until the viewer opens it; updates never open a tab on their own.
 _Avoid_: Changelog, release notes, update notification
 
 ### Outreach
