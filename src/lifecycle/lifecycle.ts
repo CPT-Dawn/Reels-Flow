@@ -1,6 +1,7 @@
 import { browser } from 'wxt/browser';
 import { storage } from 'wxt/utils/storage';
 import { createSettingsStore, DEFAULT_SETTINGS, hasSavedSettings } from '@/settings/settings';
+import { NEWS_VERSION } from '@/lifecycle/news-version';
 import { createWhatsNew } from '@/lifecycle/whats-new';
 import { GOODBYE_PAGE, WELCOME_PAGE } from '@/site';
 
@@ -21,8 +22,8 @@ export function startLifecycle(): void {
     } else if (reason === 'update') {
       if (majorVersion(previousVersion) < 3) {
         await upgradeFromV2();
-      } else {
-        // Later updates never open a tab: the Popup shows a dot instead.
+      } else if (hasNewsSince(previousVersion)) {
+        // Later updates never open a tab: the Popup shows a dot for news instead.
         await createWhatsNew().markUnread();
       }
     }
@@ -49,4 +50,12 @@ async function openWelcomePage() {
 
 function majorVersion(version: string | undefined): number {
   return Number.parseInt(version ?? '', 10);
+}
+
+/**
+ * Whether anything new or fixed has come since the version the viewer had,
+ * also in a release they skipped.
+ */
+function hasNewsSince(previousVersion = ''): boolean {
+  return previousVersion.localeCompare(NEWS_VERSION, 'en', { numeric: true }) < 0;
 }

@@ -16,7 +16,7 @@ Patch and minor versions release themselves once their checks pass (`.github/wor
 Load the built package (`.output/chrome-mv3` in Chrome and Edge, or the Firefox zip through `about:debugging` → Load Temporary Add-on).
 
 7. The toolbar and the extensions page show the new Reels Flow icon (not the Instagram glyph) and the name "Reels Flow".
-8. A fresh install opens the Welcome Page on reelsflow.cptdawn.dev once, and so does an upgrade from the 2.x store version. A later 3.x update opens nothing; the Popup's What's new link shows a dot until opened.
+8. A fresh install opens the Welcome Page on reelsflow.cptdawn.dev once, and so does an upgrade from the 2.x store version. A later 3.x update opens nothing; the Popup's What's new link shows a dot until opened, if the release brought something new or fixed.
 
 ## Reels Feed
 
