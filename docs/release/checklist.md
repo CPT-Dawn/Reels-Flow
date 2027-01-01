@@ -1,11 +1,11 @@
 # Release checklist
 
-Patch and minor versions release themselves once their checks pass (`.github/workflows/release.yml`). Run this before approving a **major** version, whose run waits on GitHub for the owner, on real Instagram (logged in, instagram.com/reels/), once in each of Chrome, Edge and Firefox (Edge runs the Chrome package). Note results on the release issue as a table: browser × step, pass/fail, notes.
+Releases go out by themselves once their checks pass (`.github/workflows/release.yml`), except three kinds whose run waits on GitHub for the owner's approval: a **major** version, one whose manifest asks for other permissions, hosts, pages or browser versions, and one that brings back a version whose GitHub Release was deleted. Run this before approving one, on real Instagram (logged in, instagram.com/reels/), once in each of Chrome, Edge and Firefox (Edge runs the Chrome package). Note results on the release issue as a table: browser × step, pass/fail, notes.
 
 ## Build
 
 1. `bun install && bun run typecheck && bun run test`: all green.
-2. `bun run zip`: the Chrome and Firefox zips and the Firefox sources zip appear in `.output/`, named with the release version.
+2. While the run waits, the code still carries the last release's version. Check out the commit the run names and give it the new version yourself, as the run does after the approval: `bun scripts/release/release.ts prepare <version> /tmp/notes.md`, with the version from the run's summary (skip this for a tag that exists: check the tag out instead). Don't commit it, and undo it with `git restore .` at the end. Then `bun run zip`: the Chrome and Firefox zips and the Firefox sources zip appear in `.output/`, named with the release version.
 3. `bun run build:firefox && bun run lint:firefox`: no errors.
 4. Unzip the sources zip in an empty folder, run `bun install && bun run build:firefox`, and check that the output matches `.output/firefox-mv3`.
 5. `bun run build:chrome`, then check `.output/chrome-mv3/manifest.json`: `permissions` is exactly `["storage"]` and `host_permissions` exactly `["https://www.instagram.com/*"]`. No `tabs`, no `activeTab`.
